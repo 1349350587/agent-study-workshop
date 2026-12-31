@@ -1,0 +1,108 @@
+:root {
+  --warn: #965300;
+  --bad: #b32940;
+  --bad-bg: #fff0f2;
+  --good-bg: #e0f9ee;
+  --q-border: #d6dceb;
+}
+.practice { max-width:740px }
+.practice .brand { margin:4px 0 12px }
+.text-action,.icon-link,.clock,.q-meta,.position,.list-title,.resume-list a,.question-list button,.mistake summary { display:flex; align-items:center; gap:7px }
+.text-action,.icon-link { color:var(--blue); font-size:.92rem; font-weight:650; min-height:48px }
+.icon-link { min-width:48px; justify-content:center; color:var(--ink) }
+.practice select,.question-body textarea {
+  display:block; min-width:0; width:100%; padding:10px 12px; min-height:48px; color:var(--ink);
+  background-color:var(--card); border:1px solid var(--q-border); border-radius:11px; font:inherit;
+}
+.practice select { font-size:.94rem; text-overflow:ellipsis }
+.practice select:focus,.question-body textarea:focus { border-color:var(--blue) }
+.full { width:100%; grid-column:1 / -1 }
+.setup { display:grid; gap:12px; padding:17px; grid-template-columns:minmax(0,1fr) }
+.switcher { display:flex; background:var(--bg); border-radius:12px; padding:4px; gap:2px }
+.switcher button { flex:1; font-size:.94rem; color:var(--muted); border-radius:9px; font-weight:600 }
+.switcher button[aria-pressed=true] { color:var(--blue); background:var(--card); box-shadow:var(--shadow) }
+.filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.notice { font-size:.89rem; color:var(--warn) }
+.list-title { margin:14px 0 3px; justify-content:space-between }
+.list-title small { color:var(--muted); font-size:.86rem; font-weight:500 }
+.caption { font-size:.85rem; line-height:1.6; color:var(--muted); overflow-wrap:anywhere }
+.question-list,.mistake { margin-top:12px }
+.question-list button,.resume-list a { width:100%; padding:17px; text-align:left; gap:10px }
+.question-list button + button,.resume-list a + a { border-top:1px solid var(--line) }
+.question-list button > div,.resume-list a > div { flex:1; min-width:0; overflow-wrap:anywhere }
+.question-list button > svg,.resume-list a > svg:last-child { color:var(--muted) }
+.question-list button p { margin-top:9px; font-weight:550; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden }
+.q-meta { flex-wrap:wrap; font-size:.82rem; font-weight:600; color:var(--muted) }
+.q-meta span:not(:last-child) { padding:3px 9px; border-radius:7px; background:var(--bg) }
+.q-meta .q-type:first-child { background:var(--good-bg); color:var(--green) }
+.q-meta .level-2 { color:var(--blue) }
+.q-meta .level-3 { color:var(--warn) }
+.q-meta .level-4 { color:var(--bad) }
+.resume-list { margin:0 0 14px; color:var(--blue) }
+.resume-list a strong { color:var(--ink); font-weight:600 }
+.resume-list a small { display:block; color:var(--muted); margin-top:3px }
+.resume-list a b { font-size:.94rem }
+.mistake { padding:17px }
+.mistake h3 { font-size:1rem; margin:12px 0; line-height:1.6; overflow-wrap:anywhere }
+.mistake summary { min-height:48px; cursor:pointer; font-size:.9rem; color:var(--blue) }
+.mistake summary::after { content:"＋" }
+.mistake details[open] summary::after { content:"−" }
+.mistake details p,.written p { white-space:pre-wrap; overflow-wrap:anywhere; margin:0 0 12px }
+.mistake .actions button { flex:none }
+.exam-bar { gap:6px; padding-inline:8px }
+.exam-bar strong { font-size:1.06rem }
+.clock { color:var(--muted); font-size:.92rem; font-variant-numeric:tabular-nums; padding-inline:7px }
+.exam-wrap { max-width:740px; margin:auto; padding:6px 20px 32px; overflow-wrap:anywhere }
+.exam-wrap > .tag { margin-top:18px }
+.position { min-height:58px; gap:14px; font-size:.92rem; margin-bottom:10px }
+.position progress { flex:1; min-width:30px; height:9px; color:var(--blue); background:var(--line) }
+.position button { color:var(--muted) }
+.position button[aria-pressed=true] { color:var(--warn) }
+.position button[aria-pressed=true] svg { fill:currentColor }
+.question-stem { margin:18px 0 24px; font-size:1.16rem; line-height:1.65; font-weight:650 }
+.question-stem .snippet { font-weight:400 }
+.options,.self-grade { display:grid; grid-template-columns:minmax(0,1fr); gap:12px }
+.options button,.self-grade button {
+  min-height:64px; padding:14px; border-radius:14px; border:1.5px solid var(--q-border);
+  gap:12px; justify-content:flex-start; text-align:left; line-height:1.6; opacity:1;
+}
+.options button span { flex:1; min-width:0 }
+.options button svg,.self-grade button svg { color:var(--muted) }
+.options [aria-pressed=true],.self-grade [aria-pressed=true] { border-color:var(--blue); background:var(--tint); color:var(--blue); box-shadow:inset 0 0 0 .5px currentColor }
+.options .correct { color:var(--green); background:var(--good-bg); border-color:var(--green) }
+.options .wrong { color:var(--bad); background:var(--bad-bg); border-color:var(--bad) }
+.options [aria-pressed=true] svg,.self-grade [aria-pressed=true] svg { color:currentColor }
+.question-body textarea { resize:vertical; user-select:text }
+.question-body h3 { font-size:1rem }
+.written { margin:20px 0; background:var(--bg); border-radius:12px; padding:14px 16px 4px }
+.written p,.question-body .solution p { margin:6px 0 12px }
+.rules { margin:24px 0 8px }
+.sheet > div { padding:4px 18px 18px }
+.sheet .bar { padding:4px 0; justify-content:space-between }
+.sheet p { margin:6px 0 16px }
+.sheet .grid { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(48px,1fr)); margin-bottom:14px }
+.grid button { position:relative; border:1px solid var(--line); border-radius:10px }
+.grid button svg { position:absolute; top:3px; right:3px; color:var(--warn); fill:currentColor }
+.grid .filled { color:var(--blue); background:var(--tint) }
+.grid .missed { color:var(--bad); background:var(--bad-bg) }
+.grid [aria-current] { border:2px solid var(--blue) }
+.result { background:var(--tint); border-radius:16px; padding:16px 18px; margin:14px 0 6px }
+.result div { color:var(--blue); margin-bottom:4px }
+.result b { font-size:2.2rem; line-height:1.1 }
+.result span { font-weight:650 }
+.result p { font-size:.88rem; color:var(--muted); margin-top:4px }
+.lesson-quiz { margin:20px 0 }
+.save-error { background:var(--bad-bg); color:var(--bad); padding-top:var(--top) }
+@media(max-width:359px) {
+  .setup { padding:12px }
+  .switcher button,.practice select { font-size:.86rem }
+  .exam-wrap { padding-inline:15px }
+  .exam-bar { gap:0 }
+  .reader-foot .bar { gap:6px; padding-inline:7px }
+  .reader-foot button { padding-inline:12px }
+}
+@media(min-width:680px) {
+  .setup { padding:22px; gap:15px }
+  .practice .filters { gap:15px }
+  .exam-wrap { padding-top:18px }
+}

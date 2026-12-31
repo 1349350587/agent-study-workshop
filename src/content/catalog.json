@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "modules": [
+    { "id": "python", "title": "Python 基础", "topics": "类型提示、生成器、异常处理、pytest 和异步编程", "lessons": [
+      { "id": "py-async", "version": 1, "title": "Python 异步编程", "subtitle": "理解 async / await", "minutes": 12 }
+    ] },
+    { "id": "fastapi", "title": "FastAPI", "topics": "路由、依赖注入、异步数据库和 SSE 聊天接口", "lessons": [] },
+    { "id": "postgres", "title": "PostgreSQL 与 pgvector", "topics": "事务、JSONB、向量索引、过滤与混合检索", "lessons": [] },
+    { "id": "models", "title": "模型基础", "topics": "Token、上下文、结构化输出和工具调用", "lessons": [] },
+    { "id": "rag", "title": "RAG 检索增强生成", "topics": "文档切分、召回、重排、引用与评测", "lessons": [] },
+    { "id": "chain", "title": "LangChain", "topics": "消息、模型适配、工具循环与检索组件", "lessons": [] },
+    { "id": "agent", "title": "Agent 与 ReAct", "topics": "动作、观察、终止条件、权限和重试", "lessons": [] },
+    { "id": "graph", "title": "LangGraph", "topics": "状态、条件路由、检查点和人工审批", "lessons": [] },
+    { "id": "multi", "title": "多智能体", "topics": "任务分工、共享状态、冲突处理和预算", "lessons": [] },
+    { "id": "tuning", "title": "模型微调", "topics": "SFT、LoRA、数据集与训练验证", "lessons": [] },
+    { "id": "engineering", "title": "工程化", "topics": "追踪、评估、权限边界、部署与回归测试", "lessons": [] },
+    { "id": "project", "title": "毕业项目", "topics": "实现可恢复、有引用和人工审核的企业知识库 Agent", "lessons": [] }
+  ]
+}

@@ -1,0 +1,1706 @@
+{
+  "version": 1,
+  "knowledge": [
+    {
+      "id": "python-1",
+      "moduleId": "python",
+      "name": "协程与等待"
+    },
+    {
+      "id": "python-2",
+      "moduleId": "python",
+      "name": "事件循环"
+    },
+    {
+      "id": "python-3",
+      "moduleId": "python",
+      "name": "并发调度"
+    },
+    {
+      "id": "python-4",
+      "moduleId": "python",
+      "name": "阻塞调用"
+    },
+    {
+      "id": "python-5",
+      "moduleId": "python",
+      "name": "类型与表达式"
+    },
+    {
+      "id": "python-6",
+      "moduleId": "python",
+      "name": "迭代与生成器"
+    },
+    {
+      "id": "python-7",
+      "moduleId": "python",
+      "name": "异常与测试"
+    },
+    {
+      "id": "fastapi-1",
+      "moduleId": "fastapi",
+      "name": "路由与参数"
+    },
+    {
+      "id": "fastapi-2",
+      "moduleId": "fastapi",
+      "name": "数据校验"
+    },
+    {
+      "id": "fastapi-3",
+      "moduleId": "fastapi",
+      "name": "依赖与资源"
+    },
+    {
+      "id": "fastapi-4",
+      "moduleId": "fastapi",
+      "name": "流式响应"
+    },
+    {
+      "id": "fastapi-5",
+      "moduleId": "fastapi",
+      "name": "异步请求"
+    },
+    {
+      "id": "fastapi-6",
+      "moduleId": "fastapi",
+      "name": "接口测试"
+    },
+    {
+      "id": "postgres-1",
+      "moduleId": "postgres",
+      "name": "事务"
+    },
+    {
+      "id": "postgres-2",
+      "moduleId": "postgres",
+      "name": "JSONB"
+    },
+    {
+      "id": "postgres-3",
+      "moduleId": "postgres",
+      "name": "查询计划"
+    },
+    {
+      "id": "postgres-4",
+      "moduleId": "postgres",
+      "name": "向量距离"
+    },
+    {
+      "id": "postgres-5",
+      "moduleId": "postgres",
+      "name": "近似索引"
+    },
+    {
+      "id": "postgres-6",
+      "moduleId": "postgres",
+      "name": "混合检索与评估"
+    }
+  ],
+  "questions": [
+    {
+      "id": "py-async-001",
+      "version": 1,
+      "moduleId": "python",
+      "lessonId": "py-async",
+      "knowledgeIds": [
+        "python-1"
+      ],
+      "type": "single",
+      "difficulty": 1,
+      "stem": "在 Python 中，await 的主要作用是什么？",
+      "options": [
+        {
+          "id": "A",
+          "text": "声明一个异步函数"
+        },
+        {
+          "id": "B",
+          "text": "等待可等待对象并取得结果"
+        },
+        {
+          "id": "C",
+          "text": "启动一个后台线程"
+        },
+        {
+          "id": "D",
+          "text": "忽略当前任务的异常"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "结果尚未就绪时，等待可以挂起当前协程，让事件循环调度其他任务。",
+      "source": "Python 异步编程 · py-async v1",
+      "status": "draft"
+    },
+    {
+      "id": "py-async-002",
+      "version": 1,
+      "moduleId": "python",
+      "lessonId": "py-async",
+      "knowledgeIds": [
+        "python-1"
+      ],
+      "type": "boolean",
+      "difficulty": 1,
+      "stem": "调用不含 yield 的 async def 函数，函数体一定会在调用时立刻开始执行。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确"
+        },
+        {
+          "id": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "调用先创建协程对象，还需要等待或调度它。",
+      "source": "Python 异步编程 · py-async v1",
+      "status": "draft"
+    },
+    {
+      "id": "py-async-003",
+      "version": 1,
+      "moduleId": "python",
+      "lessonId": "py-async",
+      "knowledgeIds": [
+        "python-2"
+      ],
+      "type": "single",
+      "difficulty": 1,
+      "stem": "哪个调用适合作为普通 Python 脚本中异步入口的启动方式？",
+      "options": [
+        {
+          "id": "A",
+          "text": "await.main()"
+        },
+        {
+          "id": "B",
+          "text": "main.start()"
+        },
+        {
+          "id": "C",
+          "text": "asyncio.run(main())"
+        },
+        {
+          "id": "D",
+          "text": "main().join()"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "run 负责运行入口协程及管理事件循环的生命周期。",
+      "source": "Python 异步编程 · py-async v1",
+      "status": "draft"
+    },
+    {
+      "id": "py-async-004",
+      "version": 1,
+      "moduleId": "python",
+      "lessonId": "py-async",
+      "knowledgeIds": [
+        "python-2"
+      ],
+      "type": "term",
+      "difficulty": 1,
+      "stem": "用一句话解释异步程序里的事件循环。",
+      "options": [],
+      "answer": [
+        "负责调度就绪的任务",
+        "等待 I/O 或定时器等事件后恢复相应任务"
+      ],
+      "explanation": "任务挂起时，事件循环可以继续处理其他就绪任务。",
+      "source": "Python 异步编程 · py-async v1",
+      "status": "draft"
+    },
+    {
+      "id": "py-async-005",
+      "version": 1,
+      "moduleId": "python",
+      "lessonId": "py-async",
+      "knowledgeIds": [
+        "python-2",
+        "python-3"
+      ],
+      "type": "multiple",
+      "difficulty": 2,
+      "stem": "以下哪些操作能让两个独立的异步 I/O 任务并发推进？",
+      "options": [
+        {
+          "id": "A",
+          "text": "将两个协程传给 asyncio.gather 并等待"
+        },
+        {
+          "id": "B",
+          "text": "先等待 A 完成再创建 B"
+        },
+        {
+          "id": "C",
+          "text": "先分别 create_task，再等待两项任务"
+        },
+        {
+          "id": "D",
+          "text": "在同一线程对两次请求都调用 time.sleep"
+        }
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "explanation": "先把两个操作都交给事件循环调度，才有机会让等待重叠。",
+      "source": "Python 异步编程 · py-async v1",
+      "status": "draft"
+    },
+    {
+      "id": "py-async-006",
+      "version": 1,
+      "moduleId": "python",
+      "lessonId": "py-async",
+      "knowledgeIds": [
+        "python-3"
+      ],
+      "type": "blank",
+      "difficulty": 2,
+      "stem": "A 和 B 分别异步等待 300 和 100 毫秒。用 gather 同时发起，忽略调度开销，约需多少毫秒？只填整数。",
+      "options": [],
+      "answer": [
+        "300"
+      ],
+      "explanation": "两个等待区间重叠，总时间取决于较慢的 A。",
+      "source": "Python 异步编程 · py-async v1",
+      "status": "draft"
+    },
+    {
+      "id": "py-async-007",
+      "version": 1,
+      "moduleId": "python",
+      "lessonId": "py-async",
+      "knowledgeIds": [
+        "python-3"
+      ],
+      "type": "single",
+      "difficulty": 2,
+      "stem": "gather(a(), b()) 中 B 先返回，A 后返回，两者均成功。结果列表如何排列？",
+      "options": [
+        {
+          "id": "A",
+          "text": "按完成顺序排列"
+        },
+        {
+          "id": "B",
+          "text": "始终按 A、B 排列"
+        },
+        {
+          "id": "C",
+          "text": "按返回值大小排列"
+        },
+        {
+          "id": "D",
+          "text": "只保留 A"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "gather 按传参顺序组织结果。",
+      "source": "Python 异步编程 · py-async v1",
+      "status": "draft"
+    },
+    {
+      "id": "py-async-008",
+      "version": 1,
+      "moduleId": "python",
+      "lessonId": "py-async",
+      "knowledgeIds": [
+        "python-4"
+      ],
+      "type": "boolean",
+      "difficulty": 2,
+      "stem": "把 time.sleep 放进 async def 函数体后，休眠期间同一线程的事件循环可以继续调度其他任务。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确"
+        },
+        {
+          "id": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "同步休眠会占住当前线程，函数的声明方式不会改变它。",
+      "source": "Python 异步编程 · py-async v1",
+      "status": "draft"
+    },
+    {
+      "id": "py-async-009",
+      "version": 1,
+      "moduleId": "python",
+      "lessonId": "py-async",
+      "knowledgeIds": [
+        "python-3",
+        "python-1"
+      ],
+      "type": "short",
+      "difficulty": 2,
+      "stem": "B 需要 A 返回的文档 ID 才能发起请求。如何安排 await？",
+      "options": [],
+      "answer": [
+        "先等待 A 返回文档 ID",
+        "再把 ID 传给 B 并等待结果"
+      ],
+      "explanation": "数据依赖决定执行顺序，不能直接同时发起两个请求。",
+      "source": "Python 异步编程 · py-async v1",
+      "status": "draft"
+    },
+    {
+      "id": "py-async-010",
+      "version": 1,
+      "moduleId": "python",
+      "lessonId": "py-async",
+      "knowledgeIds": [
+        "python-1",
+        "python-3"
+      ],
+      "type": "code",
+      "difficulty": 3,
+      "stem": "以下程序依次打印什么？解释原因。\n```python\nimport asyncio\nasync def f():\n    print(\"A\")\np = f()\nprint(\"B\")\nasyncio.run(p)\n```",
+      "options": [],
+      "answer": [
+        "先打印 B，再打印 A",
+        "创建协程不会执行函数体，run 才会运行它"
+      ],
+      "explanation": "调用 f 得到协程对象后，主程序先执行同步打印。",
+      "source": "Python 异步编程 · py-async v1",
+      "status": "draft"
+    },
+    {
+      "id": "py-async-011",
+      "version": 1,
+      "moduleId": "python",
+      "lessonId": "py-async",
+      "knowledgeIds": [
+        "python-4",
+        "python-2"
+      ],
+      "type": "fix",
+      "difficulty": 3,
+      "stem": "两个任务用 gather 调度后依然串行，如何定位并修复以下问题？\n```python\nasync def fetch():\n    time.sleep(1)\n    return 42\n```",
+      "options": [],
+      "answer": [
+        "同步休眠阻塞事件循环线程",
+        "将模拟等待换成 await asyncio.sleep(1)"
+      ],
+      "explanation": "协程要在等待时交回执行权，其他任务才有机会执行。",
+      "source": "Python 异步编程 · py-async v1",
+      "status": "draft"
+    },
+    {
+      "id": "py-async-012",
+      "version": 1,
+      "moduleId": "python",
+      "lessonId": "py-async",
+      "knowledgeIds": [
+        "python-3",
+        "python-4"
+      ],
+      "type": "design",
+      "difficulty": 4,
+      "stem": "同时访问两个独立知识源，其中一个只有同步 I/O 接口。如何避免阻塞，并验证并发确实有效？",
+      "options": [],
+      "answer": [
+        "把同步 I/O 移交工作线程，如 asyncio.to_thread",
+        "用 gather 并发等待两个来源",
+        "对照顺序耗时并检查事件循环响应延迟"
+      ],
+      "explanation": "单看总耗时可能掩盖阻塞。用相同输入测顺序和并发路径，同时观察其他任务能否及时执行。",
+      "source": "Python 异步编程 · py-async v1",
+      "status": "draft"
+    },
+    {
+      "id": "python-013",
+      "version": 1,
+      "moduleId": "python",
+      "knowledgeIds": [
+        "python-5"
+      ],
+      "type": "single",
+      "difficulty": 1,
+      "stem": "Python 类型提示的常见用途是什么？",
+      "options": [
+        {
+          "id": "A",
+          "text": "让解释器自动转换实参"
+        },
+        {
+          "id": "B",
+          "text": "给编辑器和静态检查器提供类型信息"
+        },
+        {
+          "id": "C",
+          "text": "为函数自动添加异常处理"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "普通类型标注不会在运行时强制检查传入值。",
+      "source": "Python 语言参考与标准库 · https://docs.python.org/3/",
+      "status": "draft"
+    },
+    {
+      "id": "python-014",
+      "version": 1,
+      "moduleId": "python",
+      "knowledgeIds": [
+        "python-6"
+      ],
+      "type": "boolean",
+      "difficulty": 1,
+      "stem": "包含 yield 的普通生成器函数可以逐项产出结果。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确"
+        },
+        {
+          "id": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "迭代时按需恢复执行，直到下一次产出或结束。",
+      "source": "Python 语言参考与标准库 · https://docs.python.org/3/",
+      "status": "draft"
+    },
+    {
+      "id": "python-015",
+      "version": 1,
+      "moduleId": "python",
+      "knowledgeIds": [
+        "python-6"
+      ],
+      "type": "multiple",
+      "difficulty": 2,
+      "stem": "想保留大文件逐行处理的特性，哪些写法合适？",
+      "options": [
+        {
+          "id": "A",
+          "text": "for line in file"
+        },
+        {
+          "id": "B",
+          "text": "list(file)"
+        },
+        {
+          "id": "C",
+          "text": "(line.strip() for line in file)"
+        },
+        {
+          "id": "D",
+          "text": "file.readlines()"
+        }
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "explanation": "文件迭代器和生成器表达式都可按需取值，另外两种会先收集所有行。",
+      "source": "Python 语言参考与标准库 · https://docs.python.org/3/",
+      "status": "draft"
+    },
+    {
+      "id": "python-016",
+      "version": 1,
+      "moduleId": "python",
+      "knowledgeIds": [
+        "python-5"
+      ],
+      "type": "blank",
+      "difficulty": 2,
+      "stem": "填写列表推导式的输出长度。\n```python\nresult = [x*x for x in range(6) if x % 2 == 0]\n```",
+      "options": [],
+      "answer": [
+        "3"
+      ],
+      "explanation": "符合条件的是 0、2、4。",
+      "source": "Python 语言参考与标准库 · https://docs.python.org/3/",
+      "status": "draft"
+    },
+    {
+      "id": "python-017",
+      "version": 1,
+      "moduleId": "python",
+      "knowledgeIds": [
+        "python-7"
+      ],
+      "type": "single",
+      "difficulty": 2,
+      "stem": "pytest 中，哪个上下文管理器适合断言代码抛出 ValueError？",
+      "options": [
+        {
+          "id": "A",
+          "text": "pytest.skip(ValueError)"
+        },
+        {
+          "id": "B",
+          "text": "pytest.raises(ValueError)"
+        },
+        {
+          "id": "C",
+          "text": "pytest.mark(ValueError)"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "raises 会验证代码是否抛出指定类型的异常。",
+      "source": "Python 语言参考与标准库 · https://docs.python.org/3/",
+      "status": "draft"
+    },
+    {
+      "id": "python-018",
+      "version": 1,
+      "moduleId": "python",
+      "knowledgeIds": [
+        "python-6",
+        "python-7"
+      ],
+      "type": "fix",
+      "difficulty": 3,
+      "stem": "同一个生成器先用 sum(g) 统计总量，再用 list(g) 得到空列表。如何修复，且在数据很大时避免全量缓存？",
+      "options": [],
+      "answer": [
+        "首次遍历已耗尽生成器",
+        "重新创建可重读的生成器，或一次遍历同时计算需要的指标"
+      ],
+      "explanation": "生成器是一次性迭代器。是否可以重复读取取决于底层数据源。",
+      "source": "Python 语言参考与标准库 · https://docs.python.org/3/",
+      "status": "draft"
+    },
+    {
+      "id": "python-019",
+      "version": 1,
+      "moduleId": "python",
+      "knowledgeIds": [
+        "python-7",
+        "python-5"
+      ],
+      "type": "followup",
+      "difficulty": 3,
+      "stem": "给函数增加日志装饰器后，调用者拿到 None，原有异常也消失了。你会追查哪些代码？",
+      "options": [],
+      "answer": [
+        "检查包装函数是否返回原函数结果",
+        "检查是否捕获异常后未重新抛出"
+      ],
+      "explanation": "包装函数必须维持原函数的返回和异常语义，应覆盖正常和异常两种测试。",
+      "source": "Python 语言参考与标准库 · https://docs.python.org/3/",
+      "status": "draft"
+    },
+    {
+      "id": "python-020",
+      "version": 1,
+      "moduleId": "python",
+      "knowledgeIds": [
+        "python-6",
+        "python-7"
+      ],
+      "type": "design",
+      "difficulty": 4,
+      "stem": "一个导入任务逐条读取百万行数据，偶尔出现坏行，进程还可能被中断。怎样控制内存并允许安全重跑？",
+      "options": [],
+      "answer": [
+        "按迭代器流式读取并限定批大小",
+        "单独记录坏行位置与原因，区分不可恢复异常",
+        "按稳定键幂等写入，成功提交后记录进度"
+      ],
+      "explanation": "只保存读取位置无法保证写入完成。必须协调提交和检查点，重跑时还要处理已成功的批次。",
+      "source": "Python 语言参考与标准库 · https://docs.python.org/3/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-001",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-1"
+      ],
+      "type": "single",
+      "difficulty": 1,
+      "stem": "路径 /items/{item_id} 中的 item_id 是哪类参数？",
+      "options": [
+        {
+          "id": "A",
+          "text": "路径参数"
+        },
+        {
+          "id": "B",
+          "text": "请求头"
+        },
+        {
+          "id": "C",
+          "text": "请求体"
+        },
+        {
+          "id": "D",
+          "text": "Cookie"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "花括号标记需要从路径片段中提取的变量。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-002",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-2"
+      ],
+      "type": "blank",
+      "difficulty": 1,
+      "stem": "FastAPI 常用哪一个 Python 库的 BaseModel 声明请求数据模型？",
+      "options": [],
+      "answer": [
+        "Pydantic"
+      ],
+      "explanation": "Pydantic 模型可以定义字段类型与校验规则。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-003",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-3"
+      ],
+      "type": "boolean",
+      "difficulty": 1,
+      "stem": "多个路由可以通过 Depends 复用同一个依赖。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确"
+        },
+        {
+          "id": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "依赖函数适合集中管理连接获取、参数解析等共享逻辑。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-004",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-4"
+      ],
+      "type": "single",
+      "difficulty": 1,
+      "stem": "向浏览器持续发送 SSE 事件时，应使用哪种媒体类型？",
+      "options": [
+        {
+          "id": "A",
+          "text": "application/json"
+        },
+        {
+          "id": "B",
+          "text": "multipart/form-data"
+        },
+        {
+          "id": "C",
+          "text": "text/event-stream"
+        },
+        {
+          "id": "D",
+          "text": "text/csv"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "SSE 以文本事件流传递消息。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-005",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-3"
+      ],
+      "type": "term",
+      "difficulty": 1,
+      "stem": "什么是依赖注入？",
+      "options": [],
+      "answer": [
+        "声明处理函数需要的外部资源或服务",
+        "由框架解析并把依赖结果传给处理函数"
+      ],
+      "explanation": "路由声明需要什么，框架负责调用相应的提供者。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-006",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-5"
+      ],
+      "type": "boolean",
+      "difficulty": 1,
+      "stem": "只要把路由写成 async def，内部调用的同步网络库就会自动变成非阻塞的。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确"
+        },
+        {
+          "id": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "在协程中直接调用同步库依然可能占住事件循环。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-007",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-1"
+      ],
+      "type": "multiple",
+      "difficulty": 2,
+      "stem": "接口声明为 GET /users/{uid}，函数接收 uid: int 和 limit: int = 10。请求 /users/7?limit=2 会得到什么？",
+      "options": [
+        {
+          "id": "A",
+          "text": "uid 是整数 7"
+        },
+        {
+          "id": "B",
+          "text": "limit 是整数 2"
+        },
+        {
+          "id": "C",
+          "text": "limit 为默认值 10"
+        },
+        {
+          "id": "D",
+          "text": "uid 取自请求体"
+        }
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "路径和查询参数都会按声明的整数类型解析，显式查询值覆盖默认值。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-008",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-2"
+      ],
+      "type": "single",
+      "difficulty": 2,
+      "stem": "默认错误处理下，必填请求体字段缺失导致请求校验失败，通常返回哪个状态码？",
+      "options": [
+        {
+          "id": "A",
+          "text": "200"
+        },
+        {
+          "id": "B",
+          "text": "302"
+        },
+        {
+          "id": "C",
+          "text": "422"
+        },
+        {
+          "id": "D",
+          "text": "503"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "请求未通过数据校验，默认返回 422 和字段错误信息。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-009",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-4"
+      ],
+      "type": "blank",
+      "difficulty": 2,
+      "stem": "从 fastapi.responses 导入哪个响应类可以直接将普通生成器逐块输出？填写类名。",
+      "options": [],
+      "answer": [
+        "StreamingResponse"
+      ],
+      "explanation": "该响应类可以消费迭代器并逐块发送响应内容。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-010",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-4"
+      ],
+      "type": "single",
+      "difficulty": 2,
+      "stem": "手动编码一个只有 data 字段的 SSE 事件，用 LF 换行时如何结束该事件？",
+      "options": [
+        {
+          "id": "A",
+          "text": "在数据后附加两个换行符"
+        },
+        {
+          "id": "B",
+          "text": "加一个空格"
+        },
+        {
+          "id": "C",
+          "text": "加英文逗号"
+        },
+        {
+          "id": "D",
+          "text": "只关闭 JSON 对象"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "事件需要空行作为分隔，少一个换行可能导致客户端等待下一行。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-011",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-5"
+      ],
+      "type": "multiple",
+      "difficulty": 2,
+      "stem": "在异步路由中调用远程模型，哪些做法有助于保持事件循环响应？",
+      "options": [
+        {
+          "id": "A",
+          "text": "使用异步客户端并 await"
+        },
+        {
+          "id": "B",
+          "text": "直接调用阻塞式 HTTP 客户端"
+        },
+        {
+          "id": "C",
+          "text": "将同步 I/O 交给受限线程池"
+        },
+        {
+          "id": "D",
+          "text": "使用 time.sleep 实现退避"
+        }
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "explanation": "异步等待或将阻塞调用隔离到其他线程可以避免卡住事件循环。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-012",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-6"
+      ],
+      "type": "short",
+      "difficulty": 2,
+      "stem": "如何用 TestClient 检查创建接口拒绝空请求体？",
+      "options": [],
+      "answer": [
+        "向创建路由发送缺少必填项的 JSON",
+        "断言校验失败的状态码和错误字段位置"
+      ],
+      "explanation": "除状态码外还需验证错误确实来自所缺字段。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-013",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-3"
+      ],
+      "type": "single",
+      "difficulty": 2,
+      "stem": "希望测试时让某个依赖固定返回模拟用户，最合适的做法是什么？",
+      "options": [
+        {
+          "id": "A",
+          "text": "修改生产数据库"
+        },
+        {
+          "id": "B",
+          "text": "使用 app.dependency_overrides 映射原依赖到替代函数"
+        },
+        {
+          "id": "C",
+          "text": "把所有依赖改成全局变量"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "测试结束后清理覆盖关系，避免用例间相互影响。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-014",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-1"
+      ],
+      "type": "boolean",
+      "difficulty": 2,
+      "stem": "路由函数中仅 return 一个含 error 键的普通字典，FastAPI 就一定会自动设置非 2xx 状态码。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确"
+        },
+        {
+          "id": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "响应体字段不会自动决定状态码，需要显式设置或抛出 HTTPException。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-015",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-1",
+        "fastapi-2"
+      ],
+      "type": "code",
+      "difficulty": 3,
+      "stem": "以下两个路由按顺序注册，请求 /users/me 可能为什么会校验失败？\n```python\n@app.get(\"/users/{uid}\")\ndef one(uid: int):\n    return uid\n\n@app.get(\"/users/me\")\ndef me():\n    return \"me\"\n```",
+      "options": [],
+      "answer": [
+        "动态路径先匹配并尝试将 me 解析为整数",
+        "应先注册固定路径 /users/me"
+      ],
+      "explanation": "路径匹配有顺序，匹配后参数校验失败不会自动改用后续路由。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-016",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-4",
+        "fastapi-5"
+      ],
+      "type": "fix",
+      "difficulty": 3,
+      "stem": "流式接口直到模型生成结束才输出第一个片段。服务端先执行 parts = list(generator)，再将 iter(parts) 传给 StreamingResponse。怎样修复？",
+      "options": [],
+      "answer": [
+        "识别 list 提前耗尽生成器",
+        "把可逐步产出的迭代器直接传给响应并检查传输链路缓冲"
+      ],
+      "explanation": "先收集所有片段会把首个片段的发送延迟到全部完成之后。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-017",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-4",
+        "fastapi-6"
+      ],
+      "type": "followup",
+      "difficulty": 3,
+      "stem": "本机直连可以逐条收到事件，经过网关却整批到达，如何分层定位？",
+      "options": [],
+      "answer": [
+        "对比应用发送、直连和经过网关时每个事件的时间",
+        "检查网关缓冲、压缩和客户端事件分隔处理"
+      ],
+      "explanation": "对比每段的时间线能定位数据在哪一层被积压。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-018",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-3",
+        "fastapi-5"
+      ],
+      "type": "multiple",
+      "difficulty": 3,
+      "stem": "异步请求结束后，数据库连接池逐渐耗尽。哪些检查直接相关？",
+      "options": [
+        {
+          "id": "A",
+          "text": "连接是否在异常分支归还"
+        },
+        {
+          "id": "B",
+          "text": "流式响应是否全程持有连接"
+        },
+        {
+          "id": "C",
+          "text": "响应字体是否一致"
+        },
+        {
+          "id": "D",
+          "text": "是否存在长期未完成的事务"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "连接泄漏和连接被长时间占用都可能使新请求排队。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-019",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-4",
+        "fastapi-5"
+      ],
+      "type": "design",
+      "difficulty": 4,
+      "stem": "聊天接口要转发长时间运行的模型流。用户中途离开后，如何减少资源浪费并避免慢客户端拖垮服务？",
+      "options": [],
+      "answer": [
+        "检测断开或取消并清理上游请求",
+        "给缓冲队列设上限并施加背压",
+        "设置并发和超时限制并监控积压"
+      ],
+      "explanation": "生产速度超出消费能力时要约束缓冲，客户端离开后也应尽快释放资源。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "fastapi-020",
+      "version": 1,
+      "moduleId": "fastapi",
+      "knowledgeIds": [
+        "fastapi-6",
+        "fastapi-3"
+      ],
+      "type": "design",
+      "difficulty": 4,
+      "stem": "客户端超时后会重试创建任务的请求。怎样避免同一任务被执行两次，并验证方案？",
+      "options": [],
+      "answer": [
+        "为同一请求绑定稳定幂等键并核对请求内容",
+        "用唯一约束和事务登记任务，重复请求返回已有状态",
+        "测试并发重试及提交成功后响应丢失"
+      ],
+      "explanation": "只在内存里查重无法覆盖多进程和重启，幂等状态要和任务创建保持一致。",
+      "source": "FastAPI 官方教程 · https://fastapi.tiangolo.com/",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-001",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-1"
+      ],
+      "type": "single",
+      "difficulty": 1,
+      "stem": "将一组写入作为整体提交或撤销，主要依靠哪一机制？",
+      "options": [
+        {
+          "id": "A",
+          "text": "视图"
+        },
+        {
+          "id": "B",
+          "text": "事务"
+        },
+        {
+          "id": "C",
+          "text": "排序"
+        },
+        {
+          "id": "D",
+          "text": "分页"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "事务把相关操作组织成一个原子单元。",
+      "source": "PostgreSQL 手册 · https://www.postgresql.org/docs/current/",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-002",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-2"
+      ],
+      "type": "boolean",
+      "difficulty": 1,
+      "stem": "PostgreSQL 的 JSONB 字段可以保存结构化 JSON 数据。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确"
+        },
+        {
+          "id": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "JSONB 提供适合查询和索引的二进制表示。",
+      "source": "PostgreSQL 手册 · https://www.postgresql.org/docs/current/",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-003",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-3"
+      ],
+      "type": "blank",
+      "difficulty": 1,
+      "stem": "要查看 PostgreSQL 计划怎样执行 SELECT，可在语句前加哪个关键字？",
+      "options": [],
+      "answer": [
+        "EXPLAIN"
+      ],
+      "explanation": "EXPLAIN 展示规划器选择的执行计划。",
+      "source": "PostgreSQL 手册 · https://www.postgresql.org/docs/current/",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-004",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-4"
+      ],
+      "type": "single",
+      "difficulty": 1,
+      "stem": "pgvector 中，向量的 <-> 运算符表示什么？",
+      "options": [
+        {
+          "id": "A",
+          "text": "余弦距离"
+        },
+        {
+          "id": "B",
+          "text": "拼接"
+        },
+        {
+          "id": "C",
+          "text": "欧氏距离"
+        },
+        {
+          "id": "D",
+          "text": "内积"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "该运算符计算 L2 距离。",
+      "source": "pgvector · https://github.com/pgvector/pgvector",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-005",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-5"
+      ],
+      "type": "term",
+      "difficulty": 1,
+      "stem": "什么是近似最近邻检索？",
+      "options": [],
+      "answer": [
+        "尝试找出距离查询向量最近的一批结果",
+        "允许一定召回损失以换取更快检索"
+      ],
+      "explanation": "近似搜索可以跳过很多候选，但可能漏掉真实近邻。",
+      "source": "pgvector · https://github.com/pgvector/pgvector",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-006",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-5"
+      ],
+      "type": "boolean",
+      "difficulty": 1,
+      "stem": "使用 HNSW 近似索引后，每次查询都保证获得精确的前 k 个最近邻。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确"
+        },
+        {
+          "id": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "近似索引的搜索范围会影响召回率。",
+      "source": "pgvector · https://github.com/pgvector/pgvector",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-007",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-1"
+      ],
+      "type": "multiple",
+      "difficulty": 2,
+      "stem": "批量导入文档时要求表内写入全部成功或全部撤销。哪些操作符合要求？",
+      "options": [
+        {
+          "id": "A",
+          "text": "把相关写入放入同一事务"
+        },
+        {
+          "id": "B",
+          "text": "每写一行立即提交"
+        },
+        {
+          "id": "C",
+          "text": "全部成功后提交"
+        },
+        {
+          "id": "D",
+          "text": "失败时回滚整个事务"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "explanation": "每行单独提交后，后续失败无法回滚已经提交的行。",
+      "source": "PostgreSQL 手册 · https://www.postgresql.org/docs/current/",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-008",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-2"
+      ],
+      "type": "single",
+      "difficulty": 2,
+      "stem": "从 JSONB 字段 meta 中读取顶层 title 的文本值，应使用什么表达式？",
+      "options": [
+        {
+          "id": "A",
+          "text": "meta ->> 'title'"
+        },
+        {
+          "id": "B",
+          "text": "meta + 'title'"
+        },
+        {
+          "id": "C",
+          "text": "meta.title()"
+        },
+        {
+          "id": "D",
+          "text": "meta = 'title'"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "双箭头操作符提取文本值。",
+      "source": "PostgreSQL 手册 · https://www.postgresql.org/docs/current/",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-009",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-4"
+      ],
+      "type": "blank",
+      "difficulty": 2,
+      "stem": "在 pgvector 中表示余弦距离的操作符是什么？",
+      "options": [],
+      "answer": [
+        "<=>"
+      ],
+      "explanation": "余弦相似度可由 1 减去余弦距离得到。",
+      "source": "pgvector · https://github.com/pgvector/pgvector",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-010",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-4"
+      ],
+      "type": "single",
+      "difficulty": 2,
+      "stem": "按欧氏距离查询最近的 5 条记录，下列排序和限制片段哪个正确？",
+      "options": [
+        {
+          "id": "A",
+          "text": "ORDER BY v <-> $1 DESC LIMIT 5"
+        },
+        {
+          "id": "B",
+          "text": "ORDER BY v <-> $1 ASC LIMIT 5"
+        },
+        {
+          "id": "C",
+          "text": "ORDER BY id LIMIT 5"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "距离越小越接近，应升序排列再限制条数。",
+      "source": "pgvector · https://github.com/pgvector/pgvector",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-011",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-3"
+      ],
+      "type": "multiple",
+      "difficulty": 2,
+      "stem": "读取 EXPLAIN ANALYZE 输出时，哪些信息有助于定位慢查询？",
+      "options": [
+        {
+          "id": "A",
+          "text": "节点实际耗时"
+        },
+        {
+          "id": "B",
+          "text": "估算行数与实际行数的差距"
+        },
+        {
+          "id": "C",
+          "text": "每个节点的循环次数"
+        },
+        {
+          "id": "D",
+          "text": "SQL 编辑器配色"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "重复执行次数和估算偏差会影响整体成本，节点耗时需结合循环次数理解。",
+      "source": "PostgreSQL 手册 · https://www.postgresql.org/docs/current/",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-012",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-6"
+      ],
+      "type": "short",
+      "difficulty": 2,
+      "stem": "为什么在知识库里同时使用关键词检索和向量检索？",
+      "options": [],
+      "answer": [
+        "关键词检索擅长识别编号和精确词项",
+        "向量检索有助于覆盖同义改写"
+      ],
+      "explanation": "两种召回方式互补，合并时要去重并统一排序。",
+      "source": "pgvector · https://github.com/pgvector/pgvector",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-013",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-5"
+      ],
+      "type": "single",
+      "difficulty": 2,
+      "stem": "查询用余弦距离排序，建立 HNSW 索引时应选择哪种向量操作符类？",
+      "options": [
+        {
+          "id": "A",
+          "text": "vector_l2_ops"
+        },
+        {
+          "id": "B",
+          "text": "vector_ip_ops"
+        },
+        {
+          "id": "C",
+          "text": "vector_cosine_ops"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "索引使用的距离度量要与查询一致。",
+      "source": "pgvector · https://github.com/pgvector/pgvector",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-014",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-3"
+      ],
+      "type": "boolean",
+      "difficulty": 2,
+      "stem": "EXPLAIN ANALYZE 会实际执行所分析的普通 SELECT 查询。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确"
+        },
+        {
+          "id": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "ANALYZE 需要收集运行时信息，评估高成本语句时要留意负载。",
+      "source": "PostgreSQL 手册 · https://www.postgresql.org/docs/current/",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-015",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-4",
+        "postgres-6"
+      ],
+      "type": "code",
+      "difficulty": 3,
+      "stem": "读取下面的 pgvector 查询。它按什么顺序返回哪些文档？\n```sql\nSELECT id FROM docs\nWHERE category = 'guide'\nORDER BY embedding <=> $1\nLIMIT 3;\n```",
+      "options": [],
+      "answer": [
+        "只返回 category 为 guide 的记录，至多 3 条",
+        "按与参数向量的余弦距离从小到大排序"
+      ],
+      "explanation": "过滤条件限制候选范围，默认升序使相似的文档排在前面。",
+      "source": "pgvector · https://github.com/pgvector/pgvector",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-016",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-4",
+        "postgres-5"
+      ],
+      "type": "fix",
+      "difficulty": 3,
+      "stem": "已有余弦 HNSW 索引。查询使用 ORDER BY 1 - (v <=> $1) DESC LIMIT 10，规划器没有采用向量索引。如何改写和验证？",
+      "options": [],
+      "answer": [
+        "改用 ORDER BY v <=> $1 ASC LIMIT 10",
+        "通过 EXPLAIN 检查计划并确认操作符类匹配"
+      ],
+      "explanation": "直接按距离运算符结果升序排列才能匹配对应的近邻索引排序路径，是否使用还与成本有关。",
+      "source": "pgvector · https://github.com/pgvector/pgvector",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-017",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-5",
+        "postgres-6"
+      ],
+      "type": "followup",
+      "difficulty": 3,
+      "stem": "加入严格分类过滤后，近似检索返回的记录少于 k。为什么？怎样验证？",
+      "options": [],
+      "answer": [
+        "近似扫描得到的候选经过过滤后可能不足",
+        "与同一过滤条件下的精确检索比较并调大搜索范围"
+      ],
+      "explanation": "先确认符合条件的数据量，再评估扩大候选范围的召回收益。",
+      "source": "pgvector · https://github.com/pgvector/pgvector",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-018",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-4",
+        "postgres-5"
+      ],
+      "type": "multiple",
+      "difficulty": 3,
+      "stem": "排查向量索引未被选用时，哪些情况值得检查？",
+      "options": [
+        {
+          "id": "A",
+          "text": "表很小，顺序扫描成本更低"
+        },
+        {
+          "id": "B",
+          "text": "索引与排序使用不同的距离"
+        },
+        {
+          "id": "C",
+          "text": "缺少按距离升序和 LIMIT 的检索形式"
+        },
+        {
+          "id": "D",
+          "text": "应用界面语言不同"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "规划器会综合比较成本，索引的操作符类和查询结构也必须匹配。",
+      "source": "pgvector · https://github.com/pgvector/pgvector",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-019",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-5",
+        "postgres-6"
+      ],
+      "type": "design",
+      "difficulty": 4,
+      "stem": "一个多分类文档库要求高召回且限制尾延迟。如何比较精确检索和近似检索？",
+      "options": [],
+      "answer": [
+        "用相同过滤条件下的精确结果构造基准",
+        "按分类选择性分层统计 Recall@k 和 P95 延迟",
+        "扫不同搜索预算并为低召回类别设置回退策略"
+      ],
+      "explanation": "平均耗时无法体现少量慢请求，整体召回也可能掩盖小类别的问题。",
+      "source": "pgvector · https://github.com/pgvector/pgvector",
+      "status": "draft"
+    },
+    {
+      "id": "postgres-020",
+      "version": 1,
+      "moduleId": "postgres",
+      "knowledgeIds": [
+        "postgres-4",
+        "postgres-6"
+      ],
+      "type": "design",
+      "difficulty": 4,
+      "stem": "更换嵌入模型后向量维度改变。如何在不打断线上查询的情况下迁移？",
+      "options": [],
+      "answer": [
+        "为新版本建立独立向量列或表及匹配索引",
+        "回填并同步增量数据，验证覆盖率和检索质量",
+        "成对切换查询模型与索引并保留旧版本回退"
+      ],
+      "explanation": "不同维度或不同语义空间的向量不能混查，数据、查询和索引版本要一起管理。",
+      "source": "pgvector · https://github.com/pgvector/pgvector",
+      "status": "draft"
+    }
+  ]
+}
